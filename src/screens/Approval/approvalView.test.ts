@@ -148,6 +148,7 @@ describe('input validation', () => {
   it('formats rupees with Indian grouping', () => {
     expect(rupees(2801)).toBe('₹2,801');
     expect(rupees(125000.5)).toBe('₹1,25,000.5');
+    expect(rupees(-61)).toBe('−₹61');
   });
 });
 

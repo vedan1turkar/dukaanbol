@@ -112,7 +112,8 @@ export function parseQty(raw: string): number | undefined {
   return n <= MAX_QTY ? n : undefined;
 }
 
-/** ₹ with Indian digit grouping, up to 2 decimals. */
+/** ₹ with Indian digit grouping, up to 2 decimals; negatives as −₹61. */
 export function rupees(n: number): string {
-  return `₹${n.toLocaleString('en-IN', { maximumFractionDigits: 2 })}`;
+  const abs = Math.abs(n).toLocaleString('en-IN', { maximumFractionDigits: 2 });
+  return n < 0 ? `−₹${abs}` : `₹${abs}`;
 }

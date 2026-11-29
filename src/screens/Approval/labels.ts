@@ -125,6 +125,13 @@ export type LabelKey = {
 /** Always shown in English next to the local text, so the status is unambiguous. */
 export const APPROVED_STATUS_EN = 'Approved, not sent to distributor (prototype)';
 
+/** Singular, for prices: "₹13 / packet". */
+export const UNIT_SINGULAR: Record<Lang, Record<Unit, string>> = {
+  mr: { packet: 'packet', kg: 'kg', litre: 'litre', piece: 'नग', box: 'box' },
+  hi: { packet: 'packet', kg: 'kg', litre: 'litre', piece: 'पीस', box: 'box' },
+  hinglish: { packet: 'packet', kg: 'kg', litre: 'litre', piece: 'piece', box: 'box' },
+};
+
 export const UNIT_LABELS: Record<Lang, Record<Unit, string>> = {
   mr: { packet: 'packets', kg: 'kg', litre: 'litre', piece: 'नग', box: 'box' },
   hi: { packet: 'packets', kg: 'kg', litre: 'litre', piece: 'पीस', box: 'box' },
