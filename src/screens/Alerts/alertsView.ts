@@ -139,7 +139,8 @@ export function buildSlowMoving(
 
 // ---------- display helpers ----------
 
-const LOCALE = { mr: 'mr-IN', hi: 'hi-IN', hinglish: 'en-IN' } as const;
+// Latin digits everywhere so dates match quantities and prices on screen.
+const LOCALE = { mr: 'mr-IN-u-nu-latn', hi: 'hi-IN-u-nu-latn', hinglish: 'en-IN' } as const;
 
 /** "2026-12-01" → "1 डिसें" (shop language). Parsed as a local calendar date. */
 export function formatExpiryDate(iso: string, lang: keyof typeof LOCALE): string {
